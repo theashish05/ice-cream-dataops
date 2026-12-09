@@ -16,7 +16,37 @@ built_resources:
       hash: 51c4d4a4
     kind: Group
     destination: build/auth/1.data_developer.Group.yaml
+  - identifier:
+      name: icapi_extractors
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/auth/icapi_extractors.Group.yaml
+      hash: e9af05b3
+    kind: Group
+    destination: build/auth/2.icapi_extractors.Group.yaml
+  - identifier:
+      name: data_pipeline_oee
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee/auth/data_pipeline_oee.Group.yaml
+      hash: 4b7a16c9
+    kind: Group
+    destination: build/auth/3.data_pipeline_oee.Group.yaml
   functions: []
+  raw:
+  - identifier:
+      dbName: ice-cream-factory-db
+      tableName: assets
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/raw/ice-cream-factory-db.Table.yaml
+      hash: fabd2169
+    kind: Table
+    destination: build/raw/1.ice-cream-factory-db.Table.yaml
+  - identifier:
+      dbName: ice-cream-factory-db
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/raw/ice-cream-factory-db.Table.yaml
+      hash: de947829
+    kind: Database
+    destination: build/raw/2.ice-cream-factory-db.Table.Database.yaml
   data_models:
   - identifier:
       space: icapi_dm_space
@@ -32,6 +62,91 @@ built_resources:
       hash: 4424ed7c
     kind: Space
     destination: build/data_models/2.oee_timeseries.space.yaml
+  transformations:
+  - identifier:
+      externalId: contextualize_ts_assets
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/transformations/contextualize_ts_assetsTransformation.yaml
+      hash: 26b9d231
+    kind: Transformation
+    destination: build/transformations/1.contextualize_ts_assetsTransformation.yaml
+    extra_sources:
+    - path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/transformations/contextualize_ts_assetsTransformation.sql
+      hash: 5bc0c92b
+  - identifier:
+      externalId: create_asset_hierarchy
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/transformations/create_asset_hierarchy.Transformation.yaml
+      hash: 297a0ef8
+    kind: Transformation
+    destination: build/transformations/3.create_asset_hierarchy.Transformation.yaml
+    extra_sources:
+    - path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/transformations/create_asset_hierarchy.Transformation.sql
+      hash: 5f9044ee
+  - identifier:
+      externalId: create_asset_hierarchy
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/transformations/create_asset_hierarchy.schedule.yaml
+      hash: e0e40498
+    kind: Schedule
+    destination: build/transformations/5.create_asset_hierarchy.schedule.yaml
+  hosted_extractors:
+  - identifier:
+      externalId: ICAPI Assets
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/assets/Destination.yaml
+      hash: fb8d3d88
+    kind: Destination
+    destination: build/hosted_extractors/1.Destination.yaml
+  - identifier:
+      externalId: ICAPI Time series
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/timeseries/Destination.yaml
+      hash: d20cbd53
+    kind: Destination
+    destination: build/hosted_extractors/2.Destination.yaml
+  - identifier:
+      externalId: ICAPI Assets
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/assets/Job.yaml
+      hash: 3ffbe134
+    kind: Job
+    destination: build/hosted_extractors/3.Job.yaml
+  - identifier:
+      externalId: ICAPI Time series
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/timeseries/Job.yaml
+      hash: 0226bde2
+    kind: Job
+    destination: build/hosted_extractors/4.Job.yaml
+  - identifier:
+      externalId: ICAPI Assets
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/assets/Mapping.yaml
+      hash: 822163e4
+    kind: Mapping
+    destination: build/hosted_extractors/5.Mapping.yaml
+  - identifier:
+      externalId: ICAPI Time series
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/timeseries/Mapping.yaml
+      hash: aaf9f5e1
+    kind: Mapping
+    destination: build/hosted_extractors/6.Mapping.yaml
+  - identifier:
+      externalId: Ice Cream Factory API
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/hosted_extractors/Ice
+        Cream Factory API/Source.yaml
+      hash: ad7e9d3f
+    kind: Source
+    destination: build/hosted_extractors/7.Source.yaml
   data_sets:
   - identifier:
       externalId: ds_icapi
@@ -53,11 +168,16 @@ read_modules:
   - auth
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api
   resource_directories:
+  - hosted_extractors
+  - transformations
   - data_sets
   - data_models
+  - auth
+  - raw
   - functions
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee
   resource_directories:
-  - data_sets
-  - data_models
   - functions
+  - data_models
+  - auth
+  - data_sets
