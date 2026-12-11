@@ -30,7 +30,45 @@ built_resources:
       hash: 4b7a16c9
     kind: Group
     destination: build/auth/3.data_pipeline_oee.Group.yaml
-  functions: []
+  functions:
+  - identifier:
+      externalId: icapi_datapoints_extractor
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/functions/functions.Function.yaml
+      hash: 4fcaffc5
+    kind: Function
+    destination: build/functions/1.functions.Function.yaml
+  - identifier:
+      functionExternalId: icapi_datapoints_extractor
+      name: Frontfill every 10 minutes for the last hour of data (streamer)
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/functions/schedules.Schedule.yaml
+      hash: 9d50f100
+    kind: Schedule
+    destination: build/functions/2.schedules.Schedule.yaml
+  - identifier:
+      functionExternalId: icapi_datapoints_extractor
+      name: Backfill all sites once a day for the last 5 days (gap filling)
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/functions/schedules.Schedule.yaml
+      hash: 9d50f100
+    kind: Schedule
+    destination: build/functions/2.schedules.Schedule.yaml
+  - identifier:
+      externalId: oee_timeseries
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee/functions/functions.Function.yaml
+      hash: b4795e39
+    kind: Function
+    destination: build/functions/3.functions.Function.yaml
+  - identifier:
+      functionExternalId: oee_timeseries
+      name: Run calculations every 5 minutes for last hour of data
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee/functions/schedules.Schedule.yaml
+      hash: 0cc26f4c
+    kind: Schedule
+    destination: build/functions/4.schedules.Schedule.yaml
   raw:
   - identifier:
       dbName: ice-cream-factory-db
@@ -147,6 +185,14 @@ built_resources:
       hash: ad7e9d3f
     kind: Source
     destination: build/hosted_extractors/7.Source.yaml
+  extraction_pipelines:
+  - identifier:
+      externalId: ep_icapi_datapoints
+    source:
+      path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/extraction_pipelines/ep_icapi_datapoints.ExtractionPipeline.yaml
+      hash: 1a1814d6
+    kind: ExtractionPipeline
+    destination: build/extraction_pipelines/1.ep_icapi_datapoints.ExtractionPipeline.yaml
   data_sets:
   - identifier:
       externalId: ds_icapi
@@ -168,16 +214,17 @@ read_modules:
   - auth
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api
   resource_directories:
-  - hosted_extractors
-  - transformations
-  - data_sets
-  - data_models
-  - auth
-  - raw
   - functions
+  - data_models
+  - extraction_pipelines
+  - data_sets
+  - auth
+  - transformations
+  - hosted_extractors
+  - raw
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee
   resource_directories:
-  - functions
-  - data_models
   - auth
+  - data_models
   - data_sets
+  - functions
