@@ -228,7 +228,7 @@ built_resources:
       version: '1'
     source:
       path: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api/workflows/wf_icapi_data_pipeline.WorkflowVersion.yaml
-      hash: c4e6e884
+      hash: 6d17c4f5
     kind: WorkflowVersion
     destination: build/workflows/3.wf_icapi_data_pipeline.WorkflowVersion.yaml
 read_modules:
@@ -237,18 +237,18 @@ read_modules:
   - auth
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api
   resource_directories:
-  - data_sets
-  - auth
   - raw
-  - functions
-  - hosted_extractors
-  - extraction_pipelines
   - transformations
+  - auth
   - data_models
+  - extraction_pipelines
+  - data_sets
   - workflows
+  - hosted_extractors
+  - functions
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee
   resource_directories:
-  - data_sets
-  - auth
   - data_models
+  - auth
+  - data_sets
   - functions
